@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-SmartOps.AI.Worker-f10eb60d-f713-42ec-9a23-19460c6fc2f4</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.RabbitMQ.Client" Version="17.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartOps.Core\SmartOps.Core.csproj" />
+    <ProjectReference Include="..\SmartOps.Infrastructure\SmartOps.Infrastructure.csproj" />
+    <ProjectReference Include="..\SmartOps.ServiceDefaults\SmartOps.ServiceDefaults.csproj" />
+  </ItemGroup>
+</Project>

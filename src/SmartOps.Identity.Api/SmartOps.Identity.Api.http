@@ -1,0 +1,11 @@
+@SmartOps.Identity.Api_HostAddress = http://localhost:5144
+
+GET {{SmartOps.Identity.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SmartOps.Identity.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

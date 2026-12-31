@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartOps.AI.Worker/SmartOps.AI.Worker.csproj" />
+    <Project Path="src/SmartOps.AppHost/SmartOps.AppHost.csproj" />
+    <Project Path="src/SmartOps.Application/SmartOps.Application.csproj" />
+    <Project Path="src/SmartOps.Audit.Worker/SmartOps.Audit.Worker.csproj" />
+    <Project Path="src/SmartOps.Core/SmartOps.Core.csproj" />
+    <Project Path="src/SmartOps.Identity.Api/SmartOps.Identity.Api.csproj" />
+    <Project Path="src/SmartOps.Infrastructure/SmartOps.Infrastructure.csproj" />
+    <Project Path="src/SmartOps.Notification.Worker/SmartOps.Notification.Worker.csproj" />
+    <Project Path="src/SmartOps.Ticket.Api/SmartOps.Ticket.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartOps.Core.Tests/SmartOps.Core.Tests.csproj" />
+    <Project Path="tests/SmartOps.Integration.Tests/SmartOps.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

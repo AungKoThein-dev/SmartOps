@@ -1,0 +1,23 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net11.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UserSecretsId>46ae9027-7158-4aba-acdb-0f9c0de9c2d2</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\SmartOps.Ticket.Api\SmartOps.Ticket.Api.csproj" />
+		<ProjectReference Include="..\SmartOps.Identity.Api\SmartOps.Identity.Api.csproj" />
+		<ProjectReference Include="..\SmartOps.Notification.Worker\SmartOps.Notification.Worker.csproj" />
+		<ProjectReference Include="..\SmartOps.Audit.Worker\SmartOps.Audit.Worker.csproj" />
+		<ProjectReference Include="..\SmartOps.AI.Worker\SmartOps.AI.Worker.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
+	  <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.2" />
+	  <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.2" />
+	</ItemGroup>
+</Project>
