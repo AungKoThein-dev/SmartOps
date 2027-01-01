@@ -1,3 +1,4 @@
+using Azure.Messaging.ServiceBus;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -56,8 +57,22 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Repositories & Messaging
 builder.Services.AddScoped<ITicketRepository, TicketRepository>();
-// RabbitMqPublisher 
-builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+
+var messagingProvider = builder.Configuration["Messaging:Provider"] ?? "RabbitMQ";
+
+if (messagingProvider.Equals("AzureServiceBus", StringComparison.OrdinalIgnoreCase))
+{
+    var sbConnection = builder.Configuration.GetConnectionString("servicebus")
+        ?? throw new InvalidOperationException("Missing ConnectionStrings:servicebus for Azure Service Bus.");
+
+    builder.Services.AddSingleton(new ServiceBusClient(sbConnection));
+    builder.Services.AddSingleton<IMessagePublisher, AzureServiceBusPublisher>();
+}
+else
+{
+    builder.AddRabbitMQClient("rabbitmq");
+    builder.Services.AddSingleton<IMessagePublisher, RabbitMqPublisher>();
+}
 
 builder.Services.AddSingleton<ICacheService, RedisCacheService>();
 
