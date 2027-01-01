@@ -15,7 +15,7 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | null>(null);
-const IDENTITY_URL = import.meta.env.VITE_IDENTITY_URL ?? 'https://localhost:17923';
+const IDENTITY_URL = import.meta.env.VITE_IDENTITY_URL ?? 'https://localhost:7116';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
